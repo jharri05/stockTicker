@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .result-item { border-bottom: 1px solid #ccc; padding: 10px 0; }
+        .no-results { color: #888; }
+    </style>
+</head>
+<body>
+    <h1>Search Results</h1>
+    <p>Showing results for "<strong><%= searchTerm %></strong>" as <strong><%= searchType %></strong>:</p>
+
+    <% if (results.length > 0) { %>
+        <% results.forEach(company => { %>
+            <div class="result-item">
+                <strong><%= company.name %></strong> (<%= company.ticker %>)<br>
+                Price: $<%= company.price.toFixed(2) %>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p class="no-results">No matches found.</p>
+    <% } %>
+
+    <p><a href="/">Back to search</a></p>
+</body>
+</html>

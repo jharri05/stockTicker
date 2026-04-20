@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Ticker Search</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .form-group { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <h1>Stock Ticker Search</h1>
+    <form action="/process" method="GET">
+        <div class="form-group">
+            <label>Search Term:</label>
+            <input type="text" name="searchTerm" required>
+        </div>
+        <div class="form-group">
+            <input type="radio" name="searchType" value="company" id="company" checked>
+            <label for="company">Company Name</label>
+            <input type="radio" name="searchType" value="ticker" id="ticker">
+            <label for="ticker">Ticker Symbol</label>
+        </div>
+        <button type="submit">Search</button>
+    </form>
+</body>
+</html>
